@@ -45,13 +45,27 @@ section[id]{scroll-margin-top:86px}
 .btn.gold{background:linear-gradient(135deg,var(--gold-dark),#7E560B);color:#fff}
 .btn.ghost{background:transparent;color:var(--terra-dark);border:2px solid var(--terra-dark);box-shadow:none}
 .btn.small{padding:10px 18px;font-size:14px}
+/* ambient background: three warm blobs drifting slowly behind the content */
+.bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-fx span{position:absolute;border-radius:50%;filter:blur(50px)}
+.bg-b1{width:58vmax;height:58vmax;left:-16vmax;top:-12vmax;background:radial-gradient(circle,rgba(188,98,66,.10),rgba(188,98,66,0) 65%)}
+.bg-b2{width:46vmax;height:46vmax;right:-14vmax;top:32%;background:radial-gradient(circle,rgba(181,127,36,.09),rgba(181,127,36,0) 65%)}
+.bg-b3{width:40vmax;height:40vmax;left:-8vmax;bottom:-14vmax;background:radial-gradient(circle,rgba(214,142,99,.12),rgba(214,142,99,0) 65%)}
+html.anim .bg-b1{animation:bgDrift1 30s ease-in-out infinite alternate}
+html.anim .bg-b2{animation:bgDrift2 38s ease-in-out infinite alternate}
+html.anim .bg-b3{animation:bgDrift3 34s ease-in-out infinite alternate}
+@keyframes bgDrift1{from{transform:translate(0,0)}to{transform:translate(9vmax,5vmax)}}
+@keyframes bgDrift2{from{transform:translate(0,0)}to{transform:translate(-7vmax,8vmax)}}
+@keyframes bgDrift3{from{transform:translate(0,0)}to{transform:translate(8vmax,-6vmax)}}
 /* sample banner */
 .sample-banner{background:var(--ink);color:#F6E7D3;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:8px 14px}
 /* header */
 header{position:sticky;top:0;z-index:60;background:rgba(251,243,230,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo svg{width:34px;height:34px;flex:none}
+.logo svg{width:34px;height:34px;flex:none;transform-origin:50% 85%}
+.logo:hover svg,.logo:active svg,.logo:focus-visible svg{animation:pawBounce .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pawBounce{0%{transform:translateY(0) rotate(0deg)}35%{transform:translateY(-5px) rotate(-8deg)}65%{transform:translateY(1px) rotate(5deg)}100%{transform:translateY(0) rotate(0deg)}}
 .logo .word{font-family:'DM Serif Display',Georgia,serif;font-size:24px;letter-spacing:.01em;line-height:1}
 .logo .word em{font-style:normal;color:var(--terra-dark)}
 .logo small{display:block;font-family:'Inter',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-top:3px}
@@ -107,6 +121,32 @@ html.anim .hero-copy h1 .line:nth-child(3) span{animation-delay:.39s}
 .review-chip .stars{font-size:13px}
 .review-chip p{font-size:13.5px;font-weight:600;margin-top:2px}
 .review-chip small{color:var(--soft);font-size:11.5px}
+/* yarn ball: rolls across the bottom of the hero once, trailing its string */
+.yarn{position:absolute;left:0;right:0;bottom:2px;height:58px;z-index:0;pointer-events:none}
+.yarn-string{position:absolute;left:0;bottom:15px;height:14px;width:calc(26% + 8px);overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='14' viewBox='0 0 56 14'%3E%3Cpath d='M0 7 Q 14 1, 28 7 T 56 7' fill='none' stroke='%23BC6242' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") left center repeat-x;background-size:56px 14px}
+.yarn-heart{position:absolute;left:3px;bottom:12px;width:17px;height:17px}
+.yarn-ball{position:absolute;left:calc(26% - 25px);bottom:3px;width:50px;height:50px}
+.yarn-spin{width:100%;height:100%}
+.yarn-spin svg{display:block;width:100%;height:100%}
+html.anim .yarn-ball{left:-56px}
+html.anim .yarn-string{width:0}
+html.anim .yarn-heart{opacity:0}
+html.anim .yarn.play .yarn-ball{animation:yarnRoll 2.8s cubic-bezier(.25,.75,.3,1) .45s both}
+html.anim .yarn.play .yarn-spin{animation:yarnSpin 2.8s cubic-bezier(.25,.75,.3,1) .45s both}
+html.anim .yarn.play .yarn-string{animation:yarnString 2.8s cubic-bezier(.25,.75,.3,1) .45s both}
+html.anim .yarn.play .yarn-heart{animation:yarnHeart .5s ease 2.95s both}
+@keyframes yarnRoll{0%{left:-56px}70%{left:calc(26% - 11px)}83%{left:calc(26% - 31px)}92%{left:calc(26% - 22px)}100%{left:calc(26% - 25px)}}
+@keyframes yarnSpin{from{transform:rotate(0deg)}to{transform:rotate(620deg)}}
+@keyframes yarnString{from{width:0}to{width:calc(26% + 8px)}}
+@keyframes yarnHeart{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@media (min-width:900px){
+  .yarn-string{width:calc(48% + 8px)}
+  .yarn-ball{left:calc(48% - 25px)}
+  html.anim .yarn-ball{left:-56px}
+  @keyframes yarnRoll{0%{left:-56px}70%{left:calc(48% - 11px)}83%{left:calc(48% - 31px)}92%{left:calc(48% - 22px)}100%{left:calc(48% - 25px)}}
+  @keyframes yarnSpin{from{transform:rotate(0deg)}to{transform:rotate(1500deg)}}
+  @keyframes yarnString{from{width:0}to{width:calc(48% + 8px)}}
+}
 /* ticker */
 .ticker{background:var(--ink);color:#F6E7D3;overflow:hidden;padding:11px 0}
 .ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite}
@@ -237,9 +277,17 @@ footer a:hover{color:#fff}
 footer p{font-size:14px}
 .foot-bottom{border-top:1px solid rgba(246,231,211,.18);margin-top:24px;padding-top:18px;font-size:12.5px;display:grid;gap:8px}
 .foot-bottom a{display:inline;padding:0;color:#E9B872}
-/* sticky bar */
-.sticky-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:flex;gap:10px;background:rgba(67,48,42,.97);border-radius:999px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
-.sticky-bar a,.sticky-bar button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:13px 8px;font-weight:700;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+/* sticky bar: floating pill with a liquid morph accent, gentle float, scroll lift */
+.sticky-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:flex;gap:10px;background:rgba(67,48,42,.88);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);border:1px solid rgba(246,231,211,.14);border-radius:999px;padding:8px;box-shadow:0 14px 34px rgba(43,29,24,.32);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.sticky-bar .sb-blob{position:absolute;top:-32%;left:-6%;width:150px;height:150px;background:radial-gradient(circle at 35% 35%,rgba(214,142,99,.85),rgba(188,98,66,.55) 60%,rgba(188,98,66,0) 72%);filter:blur(8px);opacity:.55;pointer-events:none;border-radius:58% 42% 55% 45%/50% 58% 42% 50%}
+html.anim .sticky-bar .sb-blob{animation:sbMorph 13s ease-in-out infinite alternate}
+@keyframes sbMorph{0%{border-radius:58% 42% 55% 45%/50% 58% 42% 50%;transform:translate(0,0) scale(1)}50%{border-radius:45% 55% 48% 52%/58% 44% 56% 42%;transform:translate(46px,4px) scale(1.12)}100%{border-radius:52% 48% 60% 40%/45% 55% 45% 55%;transform:translate(96px,-3px) scale(.95)}}
+html.anim .sticky-bar{animation:sbIn .6s cubic-bezier(.2,.7,.2,1) backwards,sbFloat 5.2s ease-in-out .8s infinite}
+@keyframes sbIn{from{transform:translateY(90px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes sbFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.sticky-bar.scrolling{transform:translateY(-6px) scale(1.015);box-shadow:0 26px 48px rgba(43,29,24,.45)}
+.sticky-bar a,.sticky-bar button{position:relative;z-index:1;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;padding:13px 8px;font-weight:700;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sticky-bar.scrolling .sb-cart{transform:scale(1.05)}
 .sticky-bar .sb-shop{background:transparent;color:#F6E7D3;border:1.5px solid rgba(246,231,211,.4)!important}
 .sticky-bar .sb-cart{background:linear-gradient(135deg,var(--gold-dark),#7E560B);color:#fff}
 /* cart drawer */
@@ -325,6 +373,7 @@ html.anim .rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div class="bg-fx" aria-hidden="true"><span class="bg-b1"></span><span class="bg-b2"></span><span class="bg-b3"></span></div>
 <div class="sample-banner" data-en="Sample design by Seba Sites · Preview for Maru's approval · Not the live store yet" data-es="Diseño de ejemplo por Seba Sites · Vista previa para la aprobación de Maru · Aún no es la tienda en vivo">Sample design by Seba Sites · Preview for Maru's approval · Not the live store yet</div>
 
 <header>
@@ -385,6 +434,11 @@ html.anim .rv.in{opacity:1;transform:none}
         <small data-en="Real review from her Etsy shop" data-es="Reseña real de su tienda de Etsy">Real review from her Etsy shop</small>
       </div>
     </div>
+  </div>
+  <div class="yarn" id="yarn" aria-hidden="true">
+    <div class="yarn-string"></div>
+    <svg class="yarn-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#BC6242"/></svg>
+    <div class="yarn-ball"><div class="yarn-spin"><svg viewBox="0 0 50 50" aria-hidden="true"><defs><radialGradient id="yarnGrad" cx="38%" cy="34%" r="75%"><stop offset="0%" stop-color="#D68E63"/><stop offset="55%" stop-color="#BC6242"/><stop offset="100%" stop-color="#9E4E30"/></radialGradient><clipPath id="yarnClip"><circle cx="25" cy="25" r="23"/></clipPath></defs><circle cx="25" cy="25" r="23" fill="url(#yarnGrad)"/><g clip-path="url(#yarnClip)" fill="none" stroke-linecap="round"><path d="M-2 16 Q 25 6 52 14" stroke="#FBF3E6" stroke-width="2.4" opacity=".5"/><path d="M-2 26 Q 25 18 52 25" stroke="#E9B872" stroke-width="2.4" opacity=".75"/><path d="M-2 36 Q 25 29 52 35" stroke="#FBF3E6" stroke-width="2.2" opacity=".4"/><path d="M10 -2 Q 18 25 12 52" stroke="#E9B872" stroke-width="2.2" opacity=".55"/><path d="M26 -2 Q 33 25 27 52" stroke="#8A4527" stroke-width="2.6" opacity=".45"/><path d="M40 -2 Q 45 22 41 52" stroke="#FBF3E6" stroke-width="2" opacity=".35"/><path d="M-2 8 Q 25 15 52 6" stroke="#8A4527" stroke-width="2.2" opacity=".35"/></g><circle cx="25" cy="25" r="23" fill="none" stroke="#8A4527" stroke-width="1" opacity=".35"/></svg></div></div>
   </div>
 </div>
 
@@ -694,6 +748,7 @@ html.anim .rv.in{opacity:1;transform:none}
 
 <!-- STICKY MOBILE BAR -->
 <div class="sticky-bar">
+  <span class="sb-blob" aria-hidden="true"></span>
   <a class="sb-shop" href="#shop" data-en="Shop by holiday" data-es="Comprar por fecha">Shop by holiday</a>
   <button class="sb-cart" id="cartOpenMobile" type="button"><span data-en="Cart" data-es="Carrito">Cart</span> · <span id="cartTotalMobile">$0.00</span></button>
 </div>
@@ -906,6 +961,31 @@ html.anim .rv.in{opacity:1;transform:none}
   setTimeout(function(){
     rvEls.forEach(function(el){ el.classList.add("in"); el.style.transitionDelay = "0ms"; });
   }, 3500);
+
+  // Yarn ball: rolls once when the hero comes into view (safety net mirrors the reveal one)
+  var yarn = document.getElementById("yarn");
+  if(yarn && animOK){
+    var yarnDone = false;
+    var playYarn = function(){ if(yarnDone) return; yarnDone = true; yarn.classList.add("play"); };
+    if("IntersectionObserver" in window){
+      var yio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ if(en.isIntersecting){ playYarn(); yio.disconnect(); } });
+      }, {threshold: 0.15});
+      yio.observe(document.querySelector(".hero"));
+    } else { playYarn(); }
+    setTimeout(playYarn, 3500);
+  }
+
+  // Sticky bar: lift + deeper shadow while the page is scrolling
+  var sBar = document.querySelector(".sticky-bar");
+  if(sBar && animOK){
+    var sbT = null;
+    window.addEventListener("scroll", function(){
+      sBar.classList.add("scrolling");
+      if(sbT) clearTimeout(sbT);
+      sbT = setTimeout(function(){ sBar.classList.remove("scrolling"); }, 170);
+    }, {passive: true});
+  }
 
   // Count-up stats
   function runCount(el){
